@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+
+  <defs>
+    <linearGradient id="bg-10" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#432c35"/>
+      <stop offset="0.58" stop-color="#7e5360"/>
+      <stop offset="1" stop-color="#432c35"/>
+    </linearGradient>
+    <radialGradient id="glow-10" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d9a05f" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#d9a05f" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#d9a05f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="veil-10" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2e7e3" stop-opacity="0.18"/>
+      <stop offset="0.35" stop-color="#f2e7e3" stop-opacity="0"/>
+      <stop offset="1" stop-color="#432c35" stop-opacity="0.55"/>
+    </linearGradient>
+    <radialGradient id="vignette-10" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0.45" stop-color="#432c35" stop-opacity="0"/>
+      <stop offset="1" stop-color="#432c35" stop-opacity="0.55"/>
+    </radialGradient>
+    <filter id="soft-10" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="46"/>
+    </filter>
+    <filter id="haze-10" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="1500" fill="url(#bg-10)"/>
+  <circle cx="600" cy="760" r="520" fill="url(#glow-10)" filter="url(#soft-10)" opacity="0.8"/>
+  <path d="M270 1380 L270 720 A330 330 0 0 1 930 720 L930 1380" fill="none" stroke="#f2e7e3" stroke-opacity="0.28" stroke-width="3"/>
+  <path d="M350 1380 L350 780 A250 250 0 0 1 850 780 L850 1380" fill="#f2e7e3" opacity="0.06"/>
+  <path d="M440 1380 L440 850 A160 160 0 0 1 760 850 L760 1380" fill="none" stroke="#d9a05f" stroke-opacity="0.5" stroke-width="2"/>
+  <rect x="570" y="660" width="60" height="720" fill="#f2e7e3" opacity="0.08"/>
+  <rect width="1200" height="1500" fill="url(#veil-10)"/>
+  <rect width="1200" height="1500" fill="url(#vignette-10)"/>
+</svg>

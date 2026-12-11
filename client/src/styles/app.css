@@ -1,0 +1,409 @@
+@import "tailwindcss";
+
+@theme {
+  /* Root palette. The seven values below are the brand colours; every other
+     token is a derived shade of them. */
+  --color-paper: #f6f6f3; /* --bg */
+  --color-surface: #ffffff; /* --surface */
+  --color-primary: #1f4a3d; /* --primary */
+  --color-on-primary: #ffffff; /* --on-primary */
+  --color-ink: #1c2420; /* --text */
+  --color-marigold: #a65d3f; /* --accent */
+  --color-viewer: #141414; /* --photo-viewer-bg */
+
+  /* Derived shades: hover/active tints, muted copy, hairlines, status tones. */
+  --color-paper-deep: #ecece7;
+  --color-primary-deep: #17392f;
+  --color-ink-2: #48524b;
+  --color-ink-3: #616b64;
+  --color-line: #e3e3dd;
+  --color-line-strong: #c9c9c1;
+  --color-marigold-deep: #8a4a30;
+  --color-marigold-soft: #f3e6e0;
+  --color-marigold-bright: #b96b4a;
+  --color-temple: #a8322a;
+  --color-temple-soft: #f8e5e2;
+  --color-temple-deep: #8a2822;
+  --color-leaf: #2e6b52;
+  --color-leaf-soft: #e3efe8;
+  --color-sage: #e8ece7;
+  --color-sage-deep: #dbe2da;
+
+  --font-display: "Fraunces Variable", Fraunces, Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope Variable", Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-tamil: "Noto Sans Tamil", var(--font-sans);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  --shadow-quiet: 0 1px 2px color-mix(in srgb, var(--color-ink) 5%, transparent);
+  --shadow-lift:
+    0 1px 2px color-mix(in srgb, var(--color-ink) 4%, transparent),
+    0 12px 28px -24px color-mix(in srgb, var(--color-ink) 24%, transparent);
+  --shadow-dialog: 0 24px 60px -30px color-mix(in srgb, var(--color-ink) 40%, transparent);
+
+  --animate-rise: rise 620ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-menu: menu 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes page {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes menu {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes water-page-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+  @keyframes water-sheen {
+    0% {
+      opacity: 0;
+      transform: scaleY(0.25) translateY(-12px);
+    }
+    35% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: scaleY(1) translateY(0);
+    }
+  }
+  @keyframes water-flow-line {
+    from {
+      background-position: 0% 50%;
+    }
+    to {
+      background-position: 200% 50%;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "ss01" on;
+  }
+  html[lang="ta"] body {
+    font-family: var(--font-tamil);
+  }
+  html[lang="ta"] :is(h1, h2, h3, .font-display) {
+    font-family: var(--font-tamil);
+  }
+  ::selection {
+    background: var(--color-marigold-soft);
+    color: var(--color-ink);
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-marigold-deep);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .display {
+    @apply font-display;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+  }
+  .label {
+    @apply text-[11px] font-semibold tracking-[0.08em] text-ink-3;
+  }
+  .lede {
+    @apply text-[17px] leading-[1.7] text-ink-2;
+  }
+  .surface {
+    @apply bg-surface border border-line rounded-[14px];
+    box-shadow: var(--shadow-quiet);
+  }
+  .panel {
+    @apply bg-surface border border-line rounded-[22px];
+    box-shadow: var(--shadow-quiet);
+  }
+  .rule {
+    @apply border-t border-line;
+  }
+  .field {
+    @apply w-full rounded-[10px] border border-line bg-surface px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink-3/60 transition-[border-color,box-shadow] duration-200;
+  }
+  .field:hover {
+    @apply border-line-strong;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-marigold-deep);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-marigold) 16%, transparent);
+  }
+  .field-error {
+    border-color: var(--color-temple);
+  }
+  .link {
+    @apply text-ink underline decoration-line-strong decoration-1 underline-offset-4 transition-colors hover:decoration-ink;
+  }
+  .table-head {
+    @apply text-left text-[11px] font-semibold tracking-[0.08em] text-ink-3;
+  }
+  .table-cell {
+    @apply border-t border-line px-3 py-3.5 text-sm align-middle;
+  }
+  .photo-zoom img {
+    transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .photo-zoom:hover img {
+    transform: scale(1.035);
+  }
+  /* Route change: a short fade-up on the page body only, so the header and rail stay put.
+     No fill mode, so the final transform is dropped and fixed children keep working. */
+  .page-enter {
+    animation: page 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  /* Public route change: the incoming page rises through a soft water wash, like
+     a tide settling. Only transform/opacity animate, and reduced-motion turns it off. */
+  .water-page {
+    position: relative;
+    animation: water-page-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .water-page::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 220px;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-leaf) 9%, transparent),
+      transparent 78%
+    );
+    transform-origin: top;
+    animation: water-sheen 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  /* The shared landscape behind every route. Fixed so the sun and hills hold
+     their place while a page scrolls; the mist and birds move on their own. */
+  .site-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    overflow: hidden;
+    pointer-events: none;
+    background: linear-gradient(180deg, #f6f6f2 0%, #f3e3d3 100%);
+  }
+  .site-backdrop-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.6;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 48%, transparent 92%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 48%, transparent 92%);
+  }
+  /* Keep the art visible at the top but settle it into the paper colour behind
+     body copy and the footer. */
+  .site-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgb(246 246 242 / 8%),
+      rgb(246 246 242 / 20%) 45%,
+      rgb(246 246 242 / 82%) 100%
+    );
+  }
+  .site-backdrop .site-sun {
+    transform-origin: 760px 210px;
+    animation: site-glow 7s ease-in-out infinite;
+  }
+  .site-backdrop .site-mist-a {
+    animation: site-drift 18s ease-in-out infinite alternate;
+  }
+  .site-backdrop .site-mist-b {
+    animation: site-drift 26s ease-in-out infinite alternate-reverse;
+  }
+  .site-backdrop .site-birds {
+    animation: site-fly 22s linear infinite;
+  }
+  @keyframes site-glow {
+    50% {
+      transform: scale(1.08);
+    }
+  }
+  @keyframes site-drift {
+    from {
+      transform: translateX(-70px);
+    }
+    to {
+      transform: translateX(70px);
+    }
+  }
+  @keyframes site-fly {
+    from {
+      transform: translate(-120px, 20px);
+    }
+    to {
+      transform: translate(1100px, -30px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-backdrop * {
+      animation: none !important;
+    }
+  }
+  /* A short current that runs under the active public nav item. */
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 3px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-marigold) 22%,
+      var(--color-leaf) 52%,
+      var(--color-marigold) 78%,
+      transparent
+    );
+    background-size: 200% 100%;
+    opacity: 0;
+    transform: scaleX(0.25);
+    transition:
+      opacity 240ms ease,
+      transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .nav-link:hover::after {
+    opacity: 0.4;
+    transform: scaleX(0.7);
+  }
+  .nav-link.is-active::after {
+    opacity: 0.9;
+    transform: scaleX(1);
+    animation: water-flow-line 3.6s linear infinite;
+  }
+  /* Card grids arrive in a slight sequence instead of all at once. `backwards` holds the
+     hidden first frame during the delay, then releases the element so hover transforms work. */
+  .stagger > * {
+    animation: rise 520ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .stagger > *:nth-child(2) {
+    animation-delay: 45ms;
+  }
+  .stagger > *:nth-child(3) {
+    animation-delay: 90ms;
+  }
+  .stagger > *:nth-child(4) {
+    animation-delay: 135ms;
+  }
+  .stagger > *:nth-child(5) {
+    animation-delay: 180ms;
+  }
+  .stagger > *:nth-child(6) {
+    animation-delay: 225ms;
+  }
+  .stagger > *:nth-child(n + 7) {
+    animation-delay: 260ms;
+  }
+  .lift {
+    transition:
+      transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-paper-deep);
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-surface) 65%, transparent),
+      transparent
+    );
+    animation: shimmer 1.5s infinite;
+  }
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

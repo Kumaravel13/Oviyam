@@ -1,0 +1,65 @@
+# Render Blueprint — Oviyam staging environment.
+# Two services: the API (Node web service) and the web app (static site).
+# The static site rewrites /api/* to the API, so the browser sees one origin and
+# the session cookie keeps working.
+# Secrets are not stored here: every `sync: false` value is typed into the
+# Render Dashboard. The same values live in .env.staging (gitignored).
+
+services:
+  - type: web
+    name: oviyam-api-staging
+    runtime: node
+    region: oregon
+    plan: free
+    # Render sets NODE_ENV=production during the build, which skips
+    # devDependencies (esbuild, typescript, vite). Force them in for the build.
+    buildCommand: npm install --include=dev && npm run build --workspace server
+    startCommand: npm start --workspace server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: APP_ORIGIN
+        value: https://oviyam-web-staging.onrender.com
+      # Paste the staging Atlas URI in the Dashboard (see .env.staging).
+      - key: MONGODB_URI
+        sync: false
+      - key: SESSION_COOKIE_NAME
+        value: oviyam_session
+      - key: SESSION_DAYS
+        value: 7
+      # Render makes a random secret once and keeps it.
+      - key: SESSION_PEPPER
+        generateValue: true
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: MEDIA_DRIVER
+        value: local
+      # Free plans cannot mount a disk, so uploads live on the instance and are
+      # lost on the next deploy. Move to Cloudinary for durable staging media.
+      - key: UPLOAD_DIR
+        value: ./storage
+      - key: MAX_UPLOAD_MB
+        value: 12
+      - key: MAIL_DRIVER
+        value: console
+      - key: MAIL_FROM
+        value: Oviyam <hello@oviyam.demo>
+
+  - type: web
+    name: oviyam-web-staging
+    runtime: static
+    region: oregon
+    buildCommand: npm install --include=dev && npm run build --workspace client
+    staticPublishPath: client/dist
+    routes:
+      # Keep the API on the same origin as the app.
+      - type: rewrite
+        source: /api/*
+        destination: https://oviyam-api-staging.onrender.com/api/*
+      # Single-page app: unknown paths go to index.html.
+      - type: rewrite
+        source: /*
+        destination: /index.html
